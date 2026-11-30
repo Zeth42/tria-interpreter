@@ -1,0 +1,61 @@
+// ==========================================
+// PROGRAMA DE DEMOSTRACIÓN DEL LENGUAJE TRIA
+// ==========================================
+
+///
+  Este es un comentario multilínea
+  en bloque propio de TRIA
+///
+
+// 1. Declaración de variables y constantes
+var nombre: string = "Chris";
+const PI: numeric = 3.14159;
+var radio: numeric = 5;
+
+// 2. Operaciones aritméticas y potencia (**)
+var area: numeric = PI * (radio ** 2);
+write("Calculando área de círculo con radio {radio}:", area);
+
+// 3. Funciones con parámetros agrupados y operador flecha (=>)
+fun Mean( [a, b]: numeric ) => numeric {
+    return (a + b) / 2;
+}
+
+var promedio: numeric = Mean(10, 20);
+write("Promedio entre 10 y 20 es:", promedio);
+
+// 4. Estructura condicional (? y :) con módulo (%%) y AND (&&)
+var numero: int = 14;
+?(numero %% 2 == 0 && numero > 0) {
+    write("El número {numero} es: Par Positivo");
+} : ?(numero == 0) {
+    write("El número es: Cero");
+} : {
+    write("El número es: Impar");
+}
+
+// 5. Bucle condicional repeat con incremento (++)
+var contador: int = 0;
+write("Iniciando bucle repeat:");
+repeat (contador < 3) {
+    contador++;
+    write("  Iteración:", contador);
+}
+
+// 6. Diccionario tipado e iteración con foreach
+var agenda: dict(int, string) = {
+    1: "Pepe",
+    2: "Jose",
+    3: "Maria"
+};
+
+write("Recorriendo agenda con foreach:");
+foreach contacto in agenda {
+    write("  ID:", contacto.key, "-> Contacto:", contacto);
+}
+
+// 7. Arreglos e indexación
+var numeros: int[] = [10, 20, 30, 40];
+write("Elemento en índice 2 de lista:", numeros[2]);
+
+write("¡Hola {nombre}, TRIA se ejecutó exitosamente!");

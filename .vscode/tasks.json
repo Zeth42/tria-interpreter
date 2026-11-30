@@ -1,0 +1,47 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run TRIA File",
+      "type": "shell",
+      "command": "dotnet run --project \"${workspaceFolder}/Lexer.csproj\" -- \"${file}\"",
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "focus": true,
+        "panel": "shared",
+        "showReuseMessage": false,
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Show TRIA Tokens",
+      "type": "shell",
+      "command": "dotnet run --project \"${workspaceFolder}/Lexer.csproj\" -- tokens \"${file}\"",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Verify TRIA Syntax (Parse)",
+      "type": "shell",
+      "command": "dotnet run --project \"${workspaceFolder}/Lexer.csproj\" -- parse \"${file}\"",
+      "presentation": {
+        "echo": true,
+        "reveal": "always",
+        "panel": "shared",
+        "clear": true
+      },
+      "problemMatcher": []
+    }
+  ]
+}
