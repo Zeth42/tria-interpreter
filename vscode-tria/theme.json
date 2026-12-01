@@ -1,55 +1,55 @@
 {
-  "_ayuda": "Modifica cualquier color hexadecimal (#RRGGBB) o fontStyle ('bold', 'italic', '') y guarda este archivo para actualizar los colores de TRIA al instante.",
-  "keywordsControl": {
-    "foreground": "#C678DD",
-    "fontStyle": "bold"
-  },
-  "keywordsDeclaration": {
-    "foreground": "#E06C75",
-    "fontStyle": "bold"
-  },
-  "types": {
-    "foreground": "#E5C07B",
-    "fontStyle": ""
-  },
-  "booleans": {
-    "foreground": "#D19A66",
-    "fontStyle": "bold"
-  },
-  "builtins": {
-    "foreground": "#56B6C2",
-    "fontStyle": "bold"
-  },
-  "functions": {
-    "foreground": "#61AFEF",
-    "fontStyle": ""
-  },
-  "strings": {
-    "foreground": "#98C379",
-    "fontStyle": ""
-  },
-  "interpolation": {
-    "foreground": "#E06C75",
-    "fontStyle": ""
-  },
-  "numbers": {
-    "foreground": "#D19A66",
-    "fontStyle": ""
-  },
-  "operators": {
-    "foreground": "#56B6C2",
-    "fontStyle": ""
-  },
-  "comments": {
-    "foreground": "#7F848E",
-    "fontStyle": "italic"
-  },
-  "variables": {
-    "foreground": "#ABB2BF",
-    "fontStyle": ""
-  },
-  "punctuation": {
-    "foreground": "#848B98",
-    "fontStyle": ""
-  }
+    "_ayuda": "Modifica cualquier color hexadecimal (#RRGGBB) o fontStyle ('bold', 'italic', '') y guarda este archivo para actualizar los colores de TRIA al instante.",
+    "keywordsControl": {
+        "foreground": "#ff5555",
+        "fontStyle": "bold"
+    },
+    "keywordsDeclaration": {
+        "foreground": "#ff5555",
+        "fontStyle": "bold"
+    },
+    "types": {
+        "foreground": "#00ffaa",
+        "fontStyle": ""
+    },
+    "booleans": {
+        "foreground": "#dd98dd",
+        "fontStyle": "bold"
+    },
+    "builtins": {
+        "foreground": "#ff8933",
+        "fontStyle": "bold"
+    },
+    "functions": {
+        "foreground": "#61AFEF",
+        "fontStyle": ""
+    },
+    "strings": {
+        "foreground": "#88eeff",
+        "fontStyle": ""
+    },
+    "interpolation": {
+        "foreground": "#44a9ff",
+        "fontStyle": ""
+    },
+    "numbers": {
+        "foreground": "#ffef98",
+        "fontStyle": ""
+    },
+    "operators": {
+        "foreground": "#bbbbff",
+        "fontStyle": ""
+    },
+    "comments": {
+        "foreground": "#7F848E",
+        "fontStyle": "italic"
+    },
+    "variables": {
+        "foreground": "#ffffff",
+        "fontStyle": ""
+    },
+    "punctuation": {
+        "foreground": "#ffffff",
+        "fontStyle": ""
+    }
 }

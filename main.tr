@@ -8,9 +8,9 @@
 ///
 
 // 1. Declaración de variables y constantes
-var nombre: string = "Chris";
-const PI: numeric = 3.14159;
-var radio: numeric = 5;
+var   nombre: string  = "Chris";
+const PI:     numeric = 3.14159;
+var   radio:  numeric = 5;
 
 // 2. Operaciones aritméticas y potencia (**)
 var area: numeric = PI * (radio ** 2);
