@@ -58,4 +58,22 @@ foreach contacto in agenda {
 var numeros: int[] = [10, 20, 30, 40];
 write("Elemento en índice 2 de lista:", numeros[2]);
 
+// 8. Tipo de dato booleano (bool, true, false) y operadores lógicos
+var esEstudiante: bool = true;
+const TIENE_BECA: bool = false;
+var estados: bool[] = [true, false, true];
+
+fun EsElegible( [activo, conDescuento]: bool ) => bool {
+    return activo && !conDescuento;
+}
+
+var elegible: bool = EsElegible(esEstudiante, TIENE_BECA);
+write("¿Es estudiante?:", esEstudiante, "| ¿Elegible?:", elegible, "| Estados[1]:", estados[1]);
+
+? (elegible || TIENE_BECA) {
+    write("Acceso booleano concedido (esEstudiante = {esEstudiante})");
+} : {
+    write("Acceso booleano denegado");
+}
+
 write("¡Hola {nombre}, TRIA se ejecutó exitosamente!");

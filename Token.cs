@@ -5,7 +5,7 @@ namespace Tria.Compiler.Lexer
     /// </summary>
     /// <param name="Type">The formal category of the token.</param>
     /// <param name="Lexeme">The exact source text matched.</param>
-    /// <param name="Literal">Evaluated runtime value (int, double, string value).</param>
+    /// <param name="Literal">Evaluated runtime value (int, double, string, bool value).</param>
     /// <param name="Line">1-based line index in the source file.</param>
     /// <param name="Column">1-based column index in the source file.</param>
     public record Token(TokenType Type, string Lexeme, object? Literal, int Line, int Column)

@@ -289,6 +289,17 @@ namespace Tria.Compiler.Runtime
         public object? VisitBinary(BinaryExpr node)
         {
             object? left = Evaluate(node.Left);
+
+            // Short-circuit evaluation for logical operators
+            if (node.Op.Type == TokenType.And)
+            {
+                return IsTruthy(left) && IsTruthy(Evaluate(node.Right));
+            }
+            if (node.Op.Type == TokenType.Or)
+            {
+                return IsTruthy(left) || IsTruthy(Evaluate(node.Right));
+            }
+
             object? right = Evaluate(node.Right);
 
             switch (node.Op.Type)
@@ -350,13 +361,6 @@ namespace Tria.Compiler.Runtime
 
                 case TokenType.BangEqual:
                     return !IsEqual(left, right);
-
-                // Logical
-                case TokenType.And:
-                    return IsTruthy(left) && IsTruthy(right);
-
-                case TokenType.Or:
-                    return IsTruthy(left) || IsTruthy(right);
             }
 
             return null;
@@ -514,12 +518,12 @@ namespace Tria.Compiler.Runtime
                         object? obj = _environment.Get(parts[0], 1, 1);
                         if (obj is TriaDictEntry entry && parts[1].Equals("key", StringComparison.OrdinalIgnoreCase))
                         {
-                            return entry.Key.ToString() ?? "";
+                            return Stringify(entry.Key);
                         }
                     }
 
                     object? val = _environment.Get(id, 1, 1);
-                    return val?.ToString() ?? "null";
+                    return Stringify(val);
                 }
                 catch
                 {
@@ -559,6 +563,8 @@ namespace Tria.Compiler.Runtime
         private static string Stringify(object? value)
         {
             if (value == null) return "null";
+            if (value is TriaDictEntry entry) return Stringify(entry.Value);
+            if (value is bool b) return b ? "true" : "false";
             if (value is double d)
             {
                 // If it's a whole integer (like 64.0), print without decimal point

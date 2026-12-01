@@ -38,7 +38,10 @@ namespace Tria.Compiler.Lexer
             ["int"] = TokenType.Int,
             ["string"] = TokenType.StringType,
             ["numeric"] = TokenType.Numeric,
-            ["dict"] = TokenType.Dict
+            ["bool"] = TokenType.Bool,
+            ["dict"] = TokenType.Dict,
+            ["true"] = TokenType.True,
+            ["false"] = TokenType.False
         };
 
         public TriaLexer(string source, string fileName = "source.tr")
@@ -250,7 +253,13 @@ namespace Tria.Compiler.Lexer
             string text = _source[_start.._current];
             if (Keywords.TryGetValue(text, out TokenType keywordType))
             {
-                AddToken(keywordType);
+                object? literal = keywordType switch
+                {
+                    TokenType.True => true,
+                    TokenType.False => false,
+                    _ => null
+                };
+                AddToken(keywordType, literal);
             }
             else
             {

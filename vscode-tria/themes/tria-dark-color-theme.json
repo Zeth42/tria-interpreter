@@ -1,0 +1,119 @@
+{
+  "name": "TRIA Dark (theme.json)",
+  "type": "dark",
+  "colors": {
+    "editor.background": "#1E222A",
+    "editor.foreground": "#ABB2BF"
+  },
+  "tokenColors": [
+    {
+      "scope": [
+        "keyword.control.tria",
+        "keyword.control.conditional.tria"
+      ],
+      "settings": {
+        "foreground": "#C678DD",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "keyword.declaration.tria",
+      "settings": {
+        "foreground": "#E06C75",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "storage.type.primitive.tria",
+      "settings": {
+        "foreground": "#E5C07B"
+      }
+    },
+    {
+      "scope": "constant.language.boolean.tria",
+      "settings": {
+        "foreground": "#D19A66",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "support.function.builtin.tria",
+      "settings": {
+        "foreground": "#56B6C2",
+        "fontStyle": "bold"
+      }
+    },
+    {
+      "scope": "entity.name.function.tria",
+      "settings": {
+        "foreground": "#61AFEF"
+      }
+    },
+    {
+      "scope": [
+        "string.quoted.double.tria",
+        "string.quoted.single.tria"
+      ],
+      "settings": {
+        "foreground": "#98C379"
+      }
+    },
+    {
+      "scope": [
+        "variable.other.interpolation.tria",
+        "punctuation.section.interpolation.begin.tria",
+        "punctuation.section.interpolation.end.tria",
+        "constant.character.escape.tria"
+      ],
+      "settings": {
+        "foreground": "#E06C75"
+      }
+    },
+    {
+      "scope": "constant.numeric.tria",
+      "settings": {
+        "foreground": "#D19A66"
+      }
+    },
+    {
+      "scope": [
+        "keyword.operator.arrow.tria",
+        "keyword.operator.comparison.tria",
+        "keyword.operator.logical.tria",
+        "keyword.operator.arithmetic.tria",
+        "keyword.operator.assignment.tria"
+      ],
+      "settings": {
+        "foreground": "#56B6C2"
+      }
+    },
+    {
+      "scope": [
+        "comment.line.double-slash.tria",
+        "comment.block.tria",
+        "punctuation.definition.comment.begin.tria",
+        "punctuation.definition.comment.end.tria"
+      ],
+      "settings": {
+        "foreground": "#7F848E",
+        "fontStyle": "italic"
+      }
+    },
+    {
+      "scope": "variable.other.tria",
+      "settings": {
+        "foreground": "#ABB2BF"
+      }
+    },
+    {
+      "scope": [
+        "punctuation.terminator.statement.tria",
+        "punctuation.separator.tria",
+        "punctuation.brackets.tria"
+      ],
+      "settings": {
+        "foreground": "#848B98"
+      }
+    }
+  ]
+}

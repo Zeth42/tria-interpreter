@@ -68,6 +68,7 @@ namespace Tria.Compiler.Lexer
         Int,            // int
         StringType,     // string
         Numeric,        // numeric
+        Bool,           // bool
         Dict,           // dict (diccionarios tipados)
 
         // ==========================================
@@ -76,6 +77,8 @@ namespace Tria.Compiler.Lexer
         Identifier,     // nombres de variables, funciones, etc.
         Number,         // literales numéricos (enteros y flotantes)
         String,         // literales de cadena ("..." o '...')
+        True,           // literal booleano true
+        False,          // literal booleano false
 
         // ==========================================
         // 7. CONTROL DE FLUJO DEL LEXER

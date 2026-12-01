@@ -1,0 +1,224 @@
+{
+  "name": "tria-lang",
+  "displayName": "TRIA Language Support",
+  "description": "Resaltado de sintaxis para TRIA (.tr), personalización sencilla vía theme.json, diagnósticos y botón de Run/Debug.",
+  "version": "0.1.0",
+  "publisher": "tria-team",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Debuggers",
+    "Themes"
+  ],
+  "activationEvents": [
+    "onLanguage:tria",
+    "onDebugInitialConfigurations",
+    "onDebugResolve:tria",
+    "onCommand:tria.debugFile",
+    "onCommand:tria.runFile",
+    "onCommand:tria.showTokens",
+    "onCommand:tria.verifySyntax",
+    "onCommand:tria.openThemeJson",
+    "onCommand:tria.resetThemeJson"
+  ],
+  "main": "./extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "tria",
+        "aliases": [
+          "TRIA",
+          "tria"
+        ],
+        "extensions": [
+          ".tr"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "tria",
+        "scopeName": "source.tria",
+        "path": "./syntaxes/tria.tmLanguage.json"
+      }
+    ],
+    "themes": [
+      {
+        "label": "TRIA Dark (theme.json)",
+        "uiTheme": "vs-dark",
+        "path": "./themes/tria-dark-color-theme.json"
+      }
+    ],
+    "debuggers": [
+      {
+        "type": "tria",
+        "label": "TRIA Interpreter",
+        "languages": [
+          "tria"
+        ],
+        "configurationAttributes": {
+          "launch": {
+            "required": [
+              "program"
+            ],
+            "properties": {
+              "program": {
+                "type": "string",
+                "description": "Ruta del archivo .tr a ejecutar o depurar",
+                "default": "${file}"
+              },
+              "mode": {
+                "type": "string",
+                "enum": [
+                  "run",
+                  "tokens",
+                  "parse"
+                ],
+                "default": "run",
+                "description": "Modo de ejecución del intérprete TRIA"
+              },
+              "projectPath": {
+                "type": "string",
+                "description": "Ruta opcional a Lexer.csproj"
+              },
+              "console": {
+                "type": "string",
+                "enum": [
+                  "internalConsole",
+                  "integratedTerminal"
+                ],
+                "default": "internalConsole",
+                "description": "Consola donde se ejecutará el programa (usa integratedTerminal si necesitas entrada interactiva fluida con read())"
+              }
+            }
+          }
+        },
+        "initialConfigurations": [
+          {
+            "type": "tria",
+            "request": "launch",
+            "name": "TRIA: Debug archivo actual",
+            "program": "${file}",
+            "mode": "run",
+            "console": "internalConsole"
+          }
+        ],
+        "configurationSnippets": [
+          {
+            "label": "TRIA: Ejecutar / Debug archivo .tr",
+            "description": "Configuración de lanzamiento para el intérprete TRIA",
+            "body": {
+              "type": "tria",
+              "request": "launch",
+              "name": "TRIA: Debug archivo actual",
+              "program": "^\"\\${file}\"",
+              "mode": "run",
+              "console": "internalConsole"
+            }
+          }
+        ]
+      }
+    ],
+    "commands": [
+      {
+        "command": "tria.debugFile",
+        "title": "Debug TRIA File",
+        "category": "TRIA",
+        "icon": "$(debug-alt)"
+      },
+      {
+        "command": "tria.runFile",
+        "title": "Run TRIA File in Terminal",
+        "category": "TRIA",
+        "icon": "$(play)"
+      },
+      {
+        "command": "tria.showTokens",
+        "title": "Show Tokens (Lexer)",
+        "category": "TRIA",
+        "icon": "$(symbol-key)"
+      },
+      {
+        "command": "tria.verifySyntax",
+        "title": "Verify Syntax (Parse)",
+        "category": "TRIA",
+        "icon": "$(check)"
+      },
+      {
+        "command": "tria.openThemeJson",
+        "title": "Editar Colores (theme.json)",
+        "category": "TRIA",
+        "icon": "$(symbol-color)"
+      },
+      {
+        "command": "tria.resetThemeJson",
+        "title": "Restaurar Colores por Defecto",
+        "category": "TRIA"
+      }
+    ],
+    "menus": {
+      "editor/title/run": [
+        {
+          "command": "tria.debugFile",
+          "when": "editorLangId == tria",
+          "group": "1_run@1"
+        },
+        {
+          "command": "tria.runFile",
+          "when": "editorLangId == tria",
+          "group": "1_run@2"
+        },
+        {
+          "command": "tria.showTokens",
+          "when": "editorLangId == tria",
+          "group": "2_inspect@1"
+        },
+        {
+          "command": "tria.verifySyntax",
+          "when": "editorLangId == tria",
+          "group": "2_inspect@2"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "tria.debugFile",
+          "when": "editorLangId == tria",
+          "group": "1_tria@1"
+        },
+        {
+          "command": "tria.runFile",
+          "when": "editorLangId == tria",
+          "group": "1_tria@2"
+        },
+        {
+          "command": "tria.openThemeJson",
+          "when": "editorLangId == tria",
+          "group": "2_tria@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "TRIA Language",
+      "properties": {
+        "tria.interpreterProjectPath": {
+          "type": "string",
+          "default": "",
+          "description": "Ruta manual a Lexer.csproj. Si se deja vacía, se detecta automáticamente."
+        },
+        "tria.syncColorsFromThemeJson": {
+          "type": "boolean",
+          "default": true,
+          "description": "Sincroniza automáticamente los colores definidos en theme.json hacia los tokens de TRIA."
+        },
+        "tria.themeJsonPath": {
+          "type": "string",
+          "default": "",
+          "description": "Ruta personalizada a un archivo theme.json para TRIA. Si está vacía usa el theme.json de la extensión (o .vscode/tria-theme.json si existe en el workspace)."
+        }
+      }
+    }
+  }
+}

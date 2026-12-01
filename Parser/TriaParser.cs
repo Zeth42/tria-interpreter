@@ -111,6 +111,7 @@ namespace Tria.Compiler.Parser
             if (Match(TokenType.Int)) baseType = "int";
             else if (Match(TokenType.StringType)) baseType = "string";
             else if (Match(TokenType.Numeric)) baseType = "numeric";
+            else if (Match(TokenType.Bool)) baseType = "bool";
             else if (Match(TokenType.Dict))
             {
                 Consume(TokenType.LeftParen, "expected '(' after 'dict'");
@@ -126,7 +127,7 @@ namespace Tria.Compiler.Parser
             }
             else
             {
-                throw Error(Peek(), "expected type name ('int', 'string', 'numeric', or 'dict')");
+                throw Error(Peek(), "expected type name ('int', 'string', 'numeric', 'bool', or 'dict')");
             }
 
             // Check for array syntax: type[]
@@ -535,13 +536,7 @@ namespace Tria.Compiler.Parser
         // Primary Literals & Grouping
         private ExpressionNode ParsePrimary()
         {
-            if (Match(TokenType.Number))
-            {
-                Token t = Previous();
-                return new LiteralExpr(t.Literal, t.Type, t.Line, t.Column);
-            }
-
-            if (Match(TokenType.String))
+            if (Match(TokenType.Number, TokenType.String, TokenType.True, TokenType.False))
             {
                 Token t = Previous();
                 return new LiteralExpr(t.Literal, t.Type, t.Line, t.Column);
