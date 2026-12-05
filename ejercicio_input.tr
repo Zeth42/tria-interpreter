@@ -1,0 +1,62 @@
+// ==========================================
+// EJERCICIO INTERACTIVO EN TRIA: Buscador de Tienda
+// ==========================================
+
+const TIENDA: string = "IHARD Store";
+
+var catalogo: dict(string, numeric) = {
+    "laptop": 14500,
+    "mouse": 350,
+    "teclado": 890,
+    "monitor": 4200
+};
+
+fun MostrarCatalogo(titulo: string) {
+    write("--- {titulo} ---");
+    foreach producto in catalogo {
+        write("  * {producto.key} -> $", producto);
+    }
+}
+
+write("Bienvenido a {TIENDA}!");
+write("Ingresa tu nombre:");
+var cliente: string = read();
+
+?(cliente == "") {
+    cliente = "Invitado";
+}
+
+write("Hola {cliente} (tu nombre tiene", cliente.length, "caracteres).");
+MostrarCatalogo("Productos disponibles");
+
+var activo: bool = true;
+var consultas: int = 0;
+
+repeat (activo) {
+    write("");
+    write("Escribe el nombre del producto a consultar (o 'salir'):");
+    var busqueda: string = read();
+
+    ?(busqueda == "salir") {
+        write("Cerrando sesión de {cliente}. Consultas realizadas:", consultas);
+        end;
+    }
+
+    var encontrado: bool = false;
+    var precioEncontrado: numeric = 0;
+
+    foreach item in catalogo {
+        ?(item.key == busqueda) {
+            encontrado = true;
+            precioEncontrado = item.value;
+            end;
+        }
+    }
+
+    ?(encontrado) {
+        consultas++;
+        write("Precio de '{busqueda}': $", precioEncontrado);
+    } : {
+        write("El producto '{busqueda}' no existe en el catálogo.");
+    }
+}

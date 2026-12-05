@@ -1,0 +1,31 @@
+// Analizador y Clasificador de Calificaciones (.tr)
+const   MIN_APROBATORIA: numeric = 70;
+var     notas: numeric[] = [85, 62, 94, 70];
+
+fun CalcularPromedio([total, cantidad]: numeric) => numeric {
+    return total / cantidad;
+}
+
+var         suma: numeric   = 0;
+var         aprobadas: int  = 0;
+
+foreach     nota in notas {
+    suma = suma + nota;
+    ?(nota >= MIN_APROBATORIA) {
+        write("Nota {nota}: Aprobada");
+        aprobadas++;
+    }
+    : {
+        write("Nota {nota}: Reprobada");
+      }
+}
+
+var promedio: numeric = CalcularPromedio(suma, notas.length);
+write("Promedio grupal:", promedio);
+write("Total aprobadas:", aprobadas);
+
+?(promedio >= MIN_APROBATORIA && aprobadas >= 3) {
+    write("Resultado: Grupo destacado");
+} : {
+    write("Resultado: Requiere refuerzo");
+}

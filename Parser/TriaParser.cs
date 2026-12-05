@@ -18,6 +18,7 @@ namespace Tria.Compiler.Parser
         private readonly string[] _sourceLines;
         private readonly List<Diagnostic> _diagnostics = new();
         private int _current = 0;
+        private ExpressionNode? _lastArraySizeExpr;
 
         public TriaParser(List<Token> tokens, string fileName, string source)
         {
@@ -77,7 +78,10 @@ namespace Tria.Compiler.Parser
 
             Token nameToken = Consume(TokenType.Identifier, "expected identifier after 'var'");
             Consume(TokenType.Colon, "expected ':' after variable name");
+
+            _lastArraySizeExpr = null;
             string typeName = ParseTypeName();
+            ExpressionNode? arraySizeExpr = _lastArraySizeExpr;
 
             ExpressionNode? initializer = null;
             if (Match(TokenType.Equal))
@@ -86,7 +90,7 @@ namespace Tria.Compiler.Parser
             }
 
             Consume(TokenType.Semicolon, "expected ';' after variable declaration");
-            return new VarDeclStmt(nameToken.Lexeme, typeName, initializer, line, col);
+            return new VarDeclStmt(nameToken.Lexeme, typeName, initializer, arraySizeExpr, line, col);
         }
 
         private StatementNode ParseConstDecl()
@@ -130,10 +134,14 @@ namespace Tria.Compiler.Parser
                 throw Error(Peek(), "expected type name ('int', 'string', 'numeric', 'bool', or 'dict')");
             }
 
-            // Check for array syntax: type[]
+            // Check for array syntax: type[] or type[size]
             if (Match(TokenType.LeftBracket))
             {
-                Consume(TokenType.RightBracket, "expected ']' after '[' in array type");
+                if (!Check(TokenType.RightBracket))
+                {
+                    _lastArraySizeExpr = ParseExpression();
+                }
+                Consume(TokenType.RightBracket, "expected ']' after array type/size");
                 baseType += "[]";
             }
 

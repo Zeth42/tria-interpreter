@@ -1,0 +1,26 @@
+//Clasificador de calificaciones
+write("Cuantas calificaciones se van a evaluar? ");
+var size: int = read();
+var arreglo: int[size];
+
+//Llenar las calfs. Y sacar promedio
+var contador: int = 0;
+var contadorPromedio: int = 0;
+repeat (contador <= size - 1) {
+    write("Escribe el valor numero {contador}: ");
+    var valor: int = read();
+    arreglo[contador] = valor;
+    contador = contador + 1;
+    contadorPromedio = valor + contadorPromedio;
+}
+
+foreach numero in arreglo {
+    ? (numero >= 7) {
+        write("{numero} esta aprobado");
+    } : {
+        write("{numero} esta reprobado");
+    }
+}
+
+write("El promedio grupal es: ", contadorPromedio/size);
+

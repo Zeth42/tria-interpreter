@@ -92,6 +92,20 @@ namespace Tria.Compiler.Runtime
             {
                 value = Evaluate(node.Initializer);
             }
+            else if (node.ArraySizeExpr != null)
+            {
+                object? sizeVal = Evaluate(node.ArraySizeExpr);
+                if (sizeVal is double dSize)
+                {
+                    int size = (int)dSize;
+                    var list = new List<object?>();
+                    for (int i = 0; i < size; i++)
+                    {
+                        list.Add(0.0);
+                    }
+                    value = list;
+                }
+            }
 
             _environment.Define(node.Name, value, isConst: false, node.TypeName);
             return null;

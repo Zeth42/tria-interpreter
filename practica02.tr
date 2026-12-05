@@ -1,0 +1,15 @@
+//Suma acumulativa hasta escribir 0
+var acumulador: int = 0;
+var lector: int = 1;
+
+repeat (lector != 0) {
+    write("Escribe un numero para sumar");
+    lector = read();
+    
+    ? (lector == 0) {
+        end;
+    }
+
+    acumulador = acumulador + lector;
+    write("El numero acumulado es: {acumulador}");
+}

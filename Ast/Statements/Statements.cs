@@ -29,12 +29,14 @@ namespace Tria.Compiler.Ast.Statements
         public string Name { get; }
         public string? TypeName { get; }
         public ExpressionNode? Initializer { get; }
+        public ExpressionNode? ArraySizeExpr { get; }
 
-        public VarDeclStmt(string name, string? typeName, ExpressionNode? initializer, int line = 1, int column = 1) : base(line, column)
+        public VarDeclStmt(string name, string? typeName, ExpressionNode? initializer, ExpressionNode? arraySizeExpr = null, int line = 1, int column = 1) : base(line, column)
         {
             Name = name;
             TypeName = typeName;
             Initializer = initializer;
+            ArraySizeExpr = arraySizeExpr;
         }
 
         public override T Accept<T>(IAstVisitor<T> visitor) => visitor.VisitVarDecl(this);
