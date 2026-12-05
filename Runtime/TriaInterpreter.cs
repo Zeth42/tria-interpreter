@@ -420,7 +420,13 @@ namespace Tria.Compiler.Runtime
 
         public object? VisitRead(ReadExpr node)
         {
-            return Console.ReadLine() ?? string.Empty;
+            string? line = Console.ReadLine();
+            if (line == null) return string.Empty;
+            if (double.TryParse(line.Trim(), NumberStyles.Any, CultureInfo.InvariantCulture, out double num))
+            {
+                return num;
+            }
+            return line;
         }
 
         public object? VisitArrayLiteral(ArrayLiteralExpr node)
