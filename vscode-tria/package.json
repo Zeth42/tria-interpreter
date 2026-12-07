@@ -54,13 +54,6 @@
         "path": "./themes/tria-dark-color-theme.json"
       }
     ],
-    "iconThemes": [
-      {
-        "id": "tria-file-icon-theme",
-        "label": "TRIA File Icon Theme",
-        "path": "./tria-icon-theme.json"
-      }
-    ],
     "debuggers": [
       {
         "type": "tria",
