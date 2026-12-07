@@ -4,6 +4,7 @@
   "description": "Resaltado de sintaxis para TRIA (.tr), personalización sencilla vía theme.json, diagnósticos y botón de Run/Debug.",
   "version": "0.1.0",
   "publisher": "tria-team",
+  "icon": "icon.svg",
   "engines": {
     "vscode": "^1.85.0"
   },
