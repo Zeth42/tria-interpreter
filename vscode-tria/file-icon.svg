@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="16" height="16">
+  <defs>
+    <linearGradient id="triaFileGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#A1A1AA" />
+    </linearGradient>
+  </defs>
+  <!-- Barra horizontal izq: Blanco -->
+  <polygon points="2,3 8,3 7,5 3,5" fill="#FFFFFF" />
+  <!-- Barra horizontal der: Gris -->
+  <polygon points="9,3 14,3 13,5 10,5" fill="#71717A" />
+  <!-- Tronco vertical: Gradiente -->
+  <polygon points="7,5 10,5 9,13 8,13" fill="url(#triaFileGrad)" />
+</svg>

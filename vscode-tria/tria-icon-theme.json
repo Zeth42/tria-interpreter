@@ -1,0 +1,10 @@
+{
+  "iconDefinitions": {
+    "tria-file": {
+      "iconPath": "./file-icon.svg"
+    }
+  },
+  "fileExtensions": {
+    "tr": "tria-file"
+  }
+}
