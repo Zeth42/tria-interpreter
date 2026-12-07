@@ -1,0 +1,12 @@
+{
+  "material-icon-theme.files.associations": {
+    "*.tr": "code"
+  },
+  "vsicons.associations.files": [
+    {
+      "icon": "code",
+      "extensions": ["tr"],
+      "filename": false
+    }
+  ]
+}
