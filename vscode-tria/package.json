@@ -36,7 +36,8 @@
         "extensions": [
           ".tr"
         ],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": "./file-icon.svg"
       }
     ],
     "grammars": [
